@@ -1,0 +1,22 @@
+【部署後只需要替換兩個地方】
+
+一、後端 PostgreSQL 連線碼
+
+在 Render、Railway、Supabase、Neon 或其他後端部署平台的環境變數中設定：
+
+DATABASE_URL=postgresql://使用者名稱:密碼@主機:5432/資料庫名稱
+
+程式會自動轉換為 psycopg 3 使用的連線格式，不必手動把網址改成 postgresql+psycopg://。
+真實密碼不要寫入程式碼、HTML、config.js 或 GitHub。
+
+二、前端 API 網址
+
+開啟：frontend/config.js
+
+把：
+API_BASE_URL: "http://localhost:5000/api/v1"
+
+換成：
+API_BASE_URL: "https://你的後端網址/api/v1"
+
+完成後，前端的搜尋、上傳、編輯、分類、下載、刪除與統計功能都會自動改連正式後端。
