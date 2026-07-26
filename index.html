@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="律師事務所文件庫練習專案：前端、Flask API 與 PostgreSQL 文件 Metadata 管理。">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#17324D">
+  <title>文件庫｜律師事務所文件管理</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg aria-hidden="true" class="sr-only">
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-files" viewBox="0 0 24 24"><path d="M8 2h8l4 4v14H8z"/><path d="M16 2v5h5M4 6v16h12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 21h16"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20 13 11 22l-9-9V4h9z"/><circle cx="7" cy="9" r="1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13M7 11l5 5 5-5M4 21h16"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 20 4-1 11-11-3-3L5 16zM14 6l3 3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-15-4l-2 3M4 3v7h7M4 13a8 8 0 0 0 15 4l2-3M20 21v-7h-7"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16M7 12h10M10 19h4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 21h20z"/><path d="M12 9v5M12 18h.01"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+  </svg>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="主要導覽">
+      <div class="brand">
+        <div>
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M8 52h48M13 47h38M17 19h30M21 14h22M26 9h12M15 23h34M19 23v24M27 23v24M37 23v24M45 23v24" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M32 4 9 18h46z" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M29 28h6v12h-6z" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <div class="brand-name">律所文件庫</div>
+          <div class="brand-en">LAW DOCUMENT LIBRARY</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="library"><svg class="icon"><use href="#i-files"/></svg><span class="nav-label">文件庫</span></button>
+        <button class="nav-item" data-status-filter="pending_review"><svg class="icon"><use href="#i-clock"/></svg><span class="nav-label">待分類確認</span></button>
+        <button class="nav-item" data-view="audit"><svg class="icon"><use href="#i-history"/></svg><span class="nav-label">稽核說明</span></button>
+        <button class="nav-item" data-view="api"><svg class="icon"><use href="#i-database"/></svg><span class="nav-label">API 狀態</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <svg class="icon"><use href="#i-shield"/></svg>
+        <strong>文件不覆寫 · 操作可追溯</strong>
+        <small>POSTGRESQL METADATA</small>
+      </div>
+    </aside>
+    <div class="scrim" id="sidebarScrim"></div>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="開啟選單"><svg class="icon"><use href="#i-menu"/></svg></button>
+        <div class="page-title">
+          <h1>文件庫</h1>
+          <p>集中管理律所文件、分類、標籤及稽核紀錄</p>
+        </div>
+        <div class="top-actions">
+          <span class="api-pill checking" id="apiPill"><span class="status-dot"></span><span id="apiStatusText">API 檢查中</span></span>
+          <button class="btn primary" id="openUploadBtn"><svg class="icon"><use href="#i-upload"/></svg>上傳文件</button>
+          <div class="avatar" title="目前操作人">練</div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="hero-panel">
+          <div>
+            <span class="eyebrow">DOCUMENT MANAGEMENT</span>
+            <h2>律師事務所文件資料庫</h2>
+            <p>前端透過 Flask REST API 連接 PostgreSQL；資料庫保存文件索引與 Metadata，原始檔案維持獨立儲存。</p>
+          </div>
+          <div class="hero-flow" aria-label="資料流">
+            <span>前端 UI</span><b>→</b><span>Flask API</span><b>→</b><span>PostgreSQL</span>
+          </div>
+        </section>
+
+        <section class="kpi-grid" aria-label="文件統計">
+          <article class="kpi-card"><span class="kpi-icon"><svg class="icon"><use href="#i-files"/></svg></span><div><span>文件總數</span><strong id="statTotal">—</strong><small>有效文件</small></div></article>
+          <article class="kpi-card"><span class="kpi-icon"><svg class="icon"><use href="#i-clock"/></svg></span><div><span>待分類確認</span><strong id="statPending">—</strong><small>需人工處理</small></div></article>
+          <article class="kpi-card"><span class="kpi-icon"><svg class="icon"><use href="#i-check"/></svg></span><div><span>已完成分類</span><strong id="statConfirmed">—</strong><small id="statPercent">—%</small></div></article>
+          <article class="kpi-card"><span class="kpi-icon"><svg class="icon"><use href="#i-upload"/></svg></span><div><span>今日新增</span><strong id="statToday">—</strong><small>依資料庫時間</small></div></article>
+        </section>
+
+        <section class="panel library-panel" id="libraryView">
+          <div class="panel-header library-header">
+            <div>
+              <h2>所有文件</h2>
+              <p>可依標題、原始檔名、案件代碼搜尋。</p>
+            </div>
+            <button class="btn" id="refreshBtn"><svg class="icon"><use href="#i-refresh"/></svg>重新整理</button>
+          </div>
+
+          <div class="toolbar">
+            <label class="search-field">
+              <svg class="icon"><use href="#i-search"/></svg>
+              <input id="searchInput" type="search" placeholder="搜尋文件或案件代碼…" autocomplete="off">
+            </label>
+            <label class="select-field"><span>分類</span><select id="categoryFilter"><option value="">全部分類</option></select></label>
+            <label class="select-field"><span>狀態</span><select id="statusFilter"><option value="">全部狀態</option><option value="pending_review">待確認</option><option value="classified">已分類</option></select></label>
+            <label class="select-field"><span>排序</span><select id="sortSelect"><option value="newest">最新上傳</option><option value="oldest">最早上傳</option><option value="name_asc">名稱 A–Z</option><option value="name_desc">名稱 Z–A</option><option value="size_desc">檔案最大</option></select></label>
+            <button class="btn ghost" id="clearFiltersBtn"><svg class="icon"><use href="#i-filter"/></svg>清除</button>
+          </div>
+
+          <div class="loading-block" id="loadingBlock" hidden><span class="spinner"></span><p>正在讀取 PostgreSQL 文件索引…</p></div>
+          <div class="error-block" id="errorBlock" hidden><svg class="icon"><use href="#i-alert"/></svg><div><strong>無法讀取文件庫</strong><p id="errorMessage">請確認後端 API 與 PostgreSQL 是否已啟動。</p></div><button class="btn" id="retryBtn">重試</button></div>
+          <div class="empty-state" id="emptyState" hidden><svg class="icon"><use href="#i-files"/></svg><h3>目前沒有符合條件的文件</h3><p>可調整篩選條件，或上傳第一份文件。</p><button class="btn primary" id="emptyUploadBtn">上傳文件</button></div>
+
+          <div class="table-wrap" id="tableWrap">
+            <table class="document-table">
+              <thead><tr><th>文件</th><th>案件／分類</th><th>標籤</th><th>大小</th><th>上傳時間</th><th class="actions-column">操作</th></tr></thead>
+              <tbody id="documentRows"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination" id="pagination">
+            <span id="paginationSummary">第 0–0 筆，共 0 筆</span>
+            <div><button class="btn small" id="prevPageBtn">上一頁</button><span id="pageIndicator">1 / 1</span><button class="btn small" id="nextPageBtn">下一頁</button></div>
+          </div>
+        </section>
+
+        <section class="panel info-view" id="auditView" hidden>
+          <div class="panel-header"><div><h2>稽核與版本原則</h2><p>這個練習專案已預留正式文件庫需要的追溯能力。</p></div></div>
+          <div class="principle-grid">
+            <article><svg class="icon"><use href="#i-shield"/></svg><h3>原始檔不覆寫</h3><p>修改標題、分類或標籤只會更新 Metadata，不會變更原始檔案內容。</p></article>
+            <article><svg class="icon"><use href="#i-history"/></svg><h3>重要操作留痕</h3><p>上傳、編輯、分類確認與軟刪除會寫入 audit_logs。</p></article>
+            <article><svg class="icon"><use href="#i-database"/></svg><h3>資料庫只存索引</h3><p>PostgreSQL 保存 Metadata；實體檔案可日後改接 Google Drive 或物件儲存。</p></article>
+          </div>
+        </section>
+
+        <section class="panel info-view" id="apiView" hidden>
+          <div class="panel-header"><div><h2>API 連線設定</h2><p>部署後只需替換前端 API 網址與後端 DATABASE_URL。</p></div></div>
+          <div class="api-config-grid">
+            <div><span>目前 API Base URL</span><code id="apiBaseUrl"></code></div>
+            <div><span>PostgreSQL 連線</span><code>後端環境變數 DATABASE_URL</code></div>
+            <div><span>健康檢查</span><code id="healthUrl"></code></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="drawer" id="detailDrawer" aria-hidden="true">
+    <div class="drawer-header"><div><span class="eyebrow">DOCUMENT DETAIL</span><h2 id="detailTitle">文件詳細資料</h2><p id="detailSubtitle"></p></div><button class="icon-btn" data-close-drawer aria-label="關閉"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div class="drawer-body" id="detailBody"></div>
+    <div class="drawer-footer"><button class="btn" id="detailEditBtn"><svg class="icon"><use href="#i-edit"/></svg>編輯</button><button class="btn primary" id="detailDownloadBtn"><svg class="icon"><use href="#i-download"/></svg>下載</button></div>
+  </div>
+  <div class="drawer-scrim" id="drawerScrim"></div>
+
+  <div class="modal-layer" id="uploadModal" aria-hidden="true">
+    <form class="modal" id="uploadForm">
+      <div class="modal-header"><div><h2>上傳文件</h2><p>檔案存放於後端儲存空間，Metadata 寫入 PostgreSQL。</p></div><button class="icon-btn" type="button" data-close-modal aria-label="關閉"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <div class="modal-body">
+        <label class="drop-zone" id="dropZone"><input id="fileInput" name="file" type="file" required><svg class="icon"><use href="#i-upload"/></svg><strong id="dropTitle">選擇檔案或拖曳至此</strong><span>PDF、Word、Excel、圖片、文字檔或 ZIP，單檔上限依後端設定。</span></label>
+        <div class="form-grid">
+          <label class="field full"><span>文件標題</span><input id="uploadTitle" name="title" placeholder="未填時使用原始檔名"></label>
+          <label class="field"><span>案件代碼</span><input name="case_code" placeholder="例如 KZY001"></label>
+          <label class="field"><span>分類</span><select name="category_id" id="uploadCategory"><option value="">暫不分類</option></select></label>
+          <label class="field full"><span>標籤</span><input name="tags" placeholder="以逗號分隔，例如：起訴狀, 民事"></label>
+          <label class="field full"><span>說明</span><textarea name="description" placeholder="文件內容或來源說明"></textarea></label>
+        </div>
+        <div class="form-error" id="uploadError" hidden></div>
+      </div>
+      <div class="modal-footer"><button class="btn" type="button" data-close-modal>取消</button><button class="btn primary" type="submit" id="uploadSubmitBtn"><svg class="icon"><use href="#i-upload"/></svg>開始上傳</button></div>
+    </form>
+  </div>
+
+  <div class="modal-layer" id="editModal" aria-hidden="true">
+    <form class="modal" id="editForm">
+      <div class="modal-header"><div><h2>編輯文件資料</h2><p>只修改 Metadata，不會覆寫原始檔案。</p></div><button class="icon-btn" type="button" data-close-modal aria-label="關閉"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <div class="modal-body"><div class="form-grid">
+        <label class="field full"><span>文件標題</span><input name="title" id="editTitle" required></label>
+        <label class="field"><span>案件代碼</span><input name="case_code" id="editCaseCode"></label>
+        <label class="field"><span>分類</span><select name="category_id" id="editCategory"><option value="">暫不分類</option></select></label>
+        <label class="field full"><span>標籤</span><input name="tags" id="editTags" placeholder="以逗號分隔"></label>
+        <label class="field full"><span>說明</span><textarea name="description" id="editDescription"></textarea></label>
+      </div><div class="form-error" id="editError" hidden></div></div>
+      <div class="modal-footer"><button class="btn" type="button" data-close-modal>取消</button><button class="btn primary" type="submit" id="editSubmitBtn"><svg class="icon"><use href="#i-check"/></svg>儲存修改</button></div>
+    </form>
+  </div>
+
+  <div class="modal-layer" id="deleteModal" aria-hidden="true">
+    <div class="modal compact-modal">
+      <div class="modal-header"><div><h2>刪除文件？</h2><p>本操作採軟刪除，資料庫仍保留稽核紀錄。</p></div><button class="icon-btn" type="button" data-close-modal aria-label="關閉"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <div class="modal-body"><div class="danger-box"><svg class="icon"><use href="#i-alert"/></svg><p>確定要刪除「<strong id="deleteDocumentName"></strong>」嗎？</p></div></div>
+      <div class="modal-footer"><button class="btn" type="button" data-close-modal>取消</button><button class="btn danger" type="button" id="confirmDeleteBtn"><svg class="icon"><use href="#i-trash"/></svg>確認刪除</button></div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
